@@ -120,7 +120,7 @@ Don't edit the joined files directly: the next build overwrites them.
 
 ## Tests
 
-`tools/tests/` holds browser checks for every page: navigation, the enquiry form (with FormSubmit mocked), prices
+`tools/tests/` holds browser checks for every page: navigation, the enquiry form (with Web3Forms mocked), prices
 and packages, the photo viewer, the phone menu, the photo windows, the motion system, phone layouts at eight
 sizes, and the font fallbacks (headings wrap the same before the fonts arrive, and a late font moves nothing). Serve the folder (for example `npx serve -c '{"cleanUrls": false}' .`) and run
 `node tools/tests/run.js http://localhost:3000`, or add a name to run one file
@@ -128,20 +128,16 @@ sizes, and the font fallbacks (headings wrap the same before the fonts arrive, a
 
 ## Enquiry form
 
-Enquiries are emailed to Charne at cengelbrecht02@gmail.com by [FormSubmit](https://formsubmit.co), a free
-form-to-email relay (set by `FORM_TO` in `tools/site/content.py`). With JavaScript, `60-form.js` posts JSON to
-`https://formsubmit.co/ajax/<address>`. FormSubmit sends it as a table, with the subject
-"New enquiry: {session} from {name}", rows labelled Name, Email, Phone, Session, Date or season, Where, Message and
-How they found me (empty answers are left out), and Reply set to the person who wrote. Without JavaScript the form
-is a plain post to `https://formsubmit.co/<address>`, and FormSubmit shows its own thank-you page. The hidden `_honey`
-field is FormSubmit's bot trap; the script also skips sending when it's filled. If sending fails, the form keeps
-what was typed and points people to Instagram.
-
-**Activating it (once).** The first enquiry doesn't arrive: FormSubmit sends an "Activate Form" email to the address
-instead, and the form shows its error until the link in that email is clicked. Send one test enquiry from the live
-site, click Activate in that email (check spam), then send another test to see a real one arrive. FormSubmit's
-emails then offer a random string that can replace the address in `FORM_TO`, so the address isn't in the page
-source; swap it in and rebuild.
+Enquiries are emailed to Charne at cengelbrecht02@gmail.com by [Web3Forms](https://web3forms.com), a free
+form-to-email relay (up to 250 a month). The form carries the access key from her Web3Forms account (`FORM_KEY` in
+`tools/site/content.py`), a public key meant for page source, so her address isn't in the page. With JavaScript,
+`60-form.js` posts JSON to `https://api.web3forms.com/submit`. Web3Forms sends it with the subject
+"New enquiry: {session} from {name}", from "Selah Stories website", rows labelled Name, Email, Phone, Session, Date or
+season, Where, Message and How they found me (empty answers are left out), and Reply set to the person who wrote.
+Without JavaScript the form is a plain post to the same address, and Web3Forms shows its own thank-you page. The
+hidden `botcheck` field is Web3Forms' bot trap; the script also skips sending when it's filled. If sending fails, the
+form keeps what was typed and points people to Instagram. Her Web3Forms dashboard (log in with her email) lists
+every submission, and is where to change the key or the address enquiries go to.
 
 ## Deploying
 
@@ -156,7 +152,7 @@ engines only index the site once it's on its real domain.
 - [ ] Replace the Kind words placeholders with real reviews (see Kind words).
 - [x] Add session prices.
 - [x] Add the wedding packages.
-- [ ] Activate the enquiry form: send a test enquiry, click Activate in FormSubmit's email, send another.
+- [x] Enquiry form sends through Web3Forms (tested on the live site).
 - [ ] Once the domain is set, add `<link rel="canonical">`, make `og:image` an absolute URL on every
       page, and add a `sitemap.xml` (and a `Sitemap:` line in `robots.txt`).
 - [x] Instagram links point to @selahstories.adl.

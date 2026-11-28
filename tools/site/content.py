@@ -199,13 +199,12 @@ FAQ = [
 ]
 
 INSTAGRAM = ('@selahstories.adl', 'https://www.instagram.com/selahstories.adl/')
-# Enquiries are emailed to Charne by FormSubmit (formsubmit.co), a free form-to-email relay: the form posts to it and
-# it sends the enquiry on as an email. The very first enquiry instead sends an "Activate Form" email to this address;
-# once that link is clicked, every enquiry arrives. FormSubmit's activation email also offers a random string that can
-# stand in for the address below, which keeps the address out of the page source.
-FORM_TO = 'cengelbrecht02@gmail.com'
-FORM_ACTION = f'https://formsubmit.co/{FORM_TO}'        # the plain post, for visitors without JavaScript
-ENDPOINT = f'https://formsubmit.co/ajax/{FORM_TO}'      # the JSON post 60-form.js sends
+# Enquiries are emailed to Charne (cengelbrecht02@gmail.com) by Web3Forms (web3forms.com), a free form-to-email relay:
+# the form posts to it and it sends the enquiry on as an email. FORM_KEY is the access key from her Web3Forms account;
+# it is a public key made for page source and stands in for her address, which stays out of the page.
+FORM_KEY = '10a94e13-4bc5-4891-9657-25ea01ef53bb'
+FORM_ACTION = 'https://api.web3forms.com/submit'       # the plain post, for visitors without JavaScript
+ENDPOINT = FORM_ACTION                                 # the JSON post 60-form.js sends
 
 # The enquiry form's "Type of session" option for each session, so "Enquire" links can pre-select it.
 FORM_SESSION = {'weddings': 'Wedding', 'couples': 'Couples, engagement or proposal', 'family': 'Family',

@@ -510,15 +510,15 @@
         li.firstChild.textContent = err(li.dataset.n).lastChild.textContent;
       });
       if ((sum.hidden = !bad.length)) {
-        if (form.elements._honey.value) return sent();   // honeypot: the card, nothing sent
-        // FormSubmit emails it as a labelled table; Reply goes to the sender
-        const v = n => form.elements[n].value.trim(), data = { _subject: `New enquiry: ${v("session")} from ${v("name")}`, _template: "table", _replyto: v("email") };
+        if (form.elements.botcheck.value) return sent();   // honeypot: the card, nothing sent
+        // Web3Forms emails labelled rows; Reply: the sender
+        const v = n => form.elements[n].value.trim(), data = { access_key: v("access_key"), subject: `New enquiry: ${v("session")} from ${v("name")}`, from_name: v("from_name"), replyto: v("email") };
         for (const [k, n] of [["Name", "name"], ["Email", "email"], ["Phone", "phone"], ["Session", "session"], ["Date or season", "date"], ["Where", "location"], ["Message", "message"], ["How they found me", "heard"]]) if (v(n)) data[k] = v(n);
         sending(true);
         live.textContent = "Sending…";
         return fetch(form.dataset.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data), signal: AbortSignal.timeout(20000) })
           .then(r => r.ok ? r.json() : Promise.reject(r))
-          .then(j => { if (j.success + "" != "true") throw j; sending(false); sent(1); })   // "false" until activated
+          .then(j => { if (j.success + "" != "true") throw j; sending(false); sent(1); })   // refused: success false
           .catch(() => {   // in its kept space; values stay
             sending(false);
             failure.hidden = false;
